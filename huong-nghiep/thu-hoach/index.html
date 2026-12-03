@@ -10,7 +10,8 @@
 <link rel="apple-touch-icon" href="../../img/logo-180.png">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<!-- 27/11/2026: mục 7 Ảnh minh chứng (bắt buộc, 1 ảnh / em; thu nhỏ ≤ 1600 px JPEG rồi gửi kèm thGui ⇒ thư mục Drive, link ở file kết quả).
+<!-- 03/12/2026: ĐÃ ĐÓNG PHIẾU (GVCN yêu cầu) — trang chỉ hiện thông báo; máy chủ thGui cũng từ chối (closed). Mở lại: bỏ CLOSED = true + thInfo&open=1.
+     27/11/2026: mục 7 Ảnh minh chứng (bắt buộc, 1 ảnh / em; thu nhỏ ≤ 1600 px JPEG rồi gửi kèm thGui ⇒ thư mục Drive, link ở file kết quả).
      Phiếu thu hoạch hướng nghiệp K11 (16/11/2026): 1 trang, không thư viện ngoài. Gửi tới yenhoa-backend ▸ hanh-kiem-11d3 ▸ ThuHoach.gs (thGui).
      KHÔNG ẩn danh: họ tên + lớp bắt buộc. Nói để viết = nhận giọng nói của trình duyệt / bàn phím điện thoại. -->
 <style>
@@ -140,6 +141,7 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:18px}
   var KHOI = ['A00: Toán – Lý – Hóa','A01: Toán – Lý – Anh','B00: Toán – Hóa – Sinh','B08: Toán – Sinh – Anh','C00: Văn – Sử – Địa',
               'D01: Toán – Văn – Anh','D07: Toán – Hóa – Anh','D14: Văn – Sử – Anh','D15: Văn – Địa – Anh','Khác','Chưa xác định'];
   var OB = 'th_k11_outbox';
+  var CLOSED = true;                                               // 03/12/2026: không nhận phiếu mới
   var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
   var CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -377,7 +379,9 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:18px}
       .then(function (r) { return r.json(); })
       .then(function (j) {
         running = false; obSet(obGet().filter(function (x) { return x.rid !== p.rid; }));
-        if (j && j.ok) { tries = 0; status(p.rid, 'ok'); flush(); } else status(p.rid, 'bad', (j && j.error) || '');
+        if (j && j.ok) { tries = 0; status(p.rid, 'ok'); flush(); }
+        else if (j && j.closed) { obSet([]); closed(); }
+        else status(p.rid, 'bad', (j && j.error) || '');
       })
       .catch(function () { running = false; tries++; status(p.rid, mem ? 'mem' : 'wait'); setTimeout(flush, Math.min(30000, 2000 * tries)); });
   }
@@ -397,6 +401,14 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:18px}
     window.scrollTo(0, 0);
   }
 
+  function closed() {
+    app.innerHTML = '<section class="card done"><div class="ic" style="background:#fdf3e1;color:#b26a00">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>' +
+      '<h2>Phiếu thu hoạch đã đóng</h2><p>Phiếu thu hoạch Ngày hội Tư vấn hướng nghiệp khối 11 đã kết thúc nhận bài từ ngày 03/12/2026. ' +
+      'Cảm ơn các em đã tham gia và chia sẻ thu hoạch của mình.</p></section>';
+    window.scrollTo(0, 0);
+  }
+  if (CLOSED) { obSet([]); closed(); return; }
   form();
   window.addEventListener('online', flush);
   setTimeout(function () { flush(); try { fetch(GAS + '?action=ping', { mode: 'no-cors' }); } catch (e) {} }, 600);
