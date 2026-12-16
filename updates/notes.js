@@ -1,6 +1,17 @@
 /* Thông báo cập nhật — Sổ hạnh kiểm 11D3. Mục mới thêm lên ĐẦU mảng (xem CLAUDE.md). */
 window.HK_UPDATES = [
   {
+    id: "2026-12-16-v6.6", version: "6.6", date: "2026-12-16",
+    title: "Vào sổ bằng mã lớp, máy tự nhớ · Cài sổ thành app",
+    summary: "Cán bộ lớp không cần email và mã 6 số nữa: gõ mã lớp 1 lần là vào sổ, máy tự nhớ. Sổ cài được thành app trên điện thoại và máy tính.",
+    items: [
+      { type: "new", title: "Vào sổ bằng mã lớp",
+        text: "Mở sổ ▸ ô <b>Mã lớp</b> gõ <b>11D3</b> (viết hoa hay thường đều được) ▸ <b>Vào sổ</b>. Chỉ nhập 1 lần trên mỗi máy, lần sau mở là vào thẳng. Giáo viên chủ nhiệm bấm <b>Giáo viên chủ nhiệm đăng nhập bằng email</b> như trước; máy cũng tự nhớ 1 năm.", img: "updates/v6.6/ma-lop.jpg" },
+      { type: "new", title: "Nút Cài app",
+        text: "Bấm biểu tượng <b>tải xuống</b> trên thanh trên cùng (hoặc <b>Cài app</b> ở màn đăng nhập) ▸ Chrome, Edge, Android hiện hộp cài; iPhone hiện hướng dẫn <b>Chia sẻ ▸ Thêm vào MH chính</b>. Sau đó mở sổ bằng biểu tượng trên màn hình.", img: "updates/v6.6/cai-app.jpg" }
+    ]
+  },
+  {
     id: "2026-10-15-v6.5", version: "6.5", date: "2026-10-15",
     title: "Trợ lý AI: hỏi đáp về lớp, gợi ý nhận xét, viết báo cáo",
     summary: "Sổ có thêm Trợ lý AI: cô hỏi bằng lời thường về nề nếp, điểm số, thi đua của lớp và nhận câu trả lời ngay, kèm gợi ý nhận xét từng học sinh và phần nhận xét chung của báo cáo thi đua. Tên học sinh được đổi sang mã trước khi gửi cho AI; câu trả lời chỉ là gợi ý, cô kiểm tra lại trước khi dùng.",

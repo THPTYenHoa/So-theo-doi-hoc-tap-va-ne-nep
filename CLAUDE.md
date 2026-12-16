@@ -278,3 +278,12 @@ MMH Report Hub / CRM (skill `gh-webapp-upgrader`). App dùng để dự thi "Nh�
 
 ## Video giới thiệu (15/10/2026)
 - `video.html` + `video/gioi-thieu-vi.mp4` (bản tiếng Việt dưới 5 phút, dữ liệu ảo, faststart) + ảnh bìa `video/gioi-thieu-vi.jpg` — link công khai cho slide / poster / QR. Dựng lại video ⇒ chép đè cùng tên.
+
+## v6.6 — Vào sổ bằng mã lớp · cài thành app (16/12/2026, người dùng yêu cầu)
+- **`malop.js`** (nạp sau `v6.js`): màn đăng nhập mặc định = ô **Mã lớp** — gõ `11D3` (không phân biệt hoa thường, bỏ dấu cách) ⇒ backend `loginMa` ⇒ phiên vai
+  **Cán bộ lớp** (người dùng chọn: không toàn quyền). GVCN bấm "Giáo viên chủ nhiệm đăng nhập bằng email" ⇒ email + mã 6 số như cũ; máy nhớ lựa chọn (`localStorage.hk_lg_mode` ma | email).
+  Mọi phiên giữ **365 ngày** (backend `makeToken`). Backend `MaLop.gs`: Script Property `HK_MA` đổi mã (OFF = tắt), đổi mã ⇒ mọi phiên mã cũ hết hiệu lực; sai > 40 lần / 10 phút ⇒ khoá 10 phút.
+  Phiên mã lớp có email ảo `canbo@11d3.local`, tên người ghi "Cán bộ lớp".
+- **PWA**: `manifest.webmanifest` + `img/app/` + `sw.js` (mạng trước, không đụng Apps Script; gỡ khẩn cấp: dòng ghi đầu file). Nút Cài app `#pwaTop` (thanh trên) + link `#pwaLg` (màn đăng nhập),
+  `window.HKApp.install()`: Chrome / Edge / Android ⇒ hộp cài; iPhone / Safari ⇒ hướng dẫn `#pwa66-ov`; ẩn khi mở bằng app.
+- Thử: `NODE_PATH=$(npm root -g) node tools/test/t66.js [thư mục ảnh]`. `run.js` có vài mục đỏ khi thông báo cập nhật còn trong 7 ngày (hộp "Có gì mới" che màn) — không phải lỗi app.

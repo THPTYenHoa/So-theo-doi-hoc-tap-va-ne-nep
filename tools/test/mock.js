@@ -92,6 +92,7 @@ async function newPage(browser, o = {}) {
     else if (a === 'saveTheme') { M.theme = p.theme; res = { ok: true, theme: p.theme }; }
     else if (a === 'roster') res = { ok: true, members: [{ id: 'gv', ten: 'Nguyễn Thu Thảo', role: 'GVCN', to: '', nhom: 'gvcn' }, { id: 'lt', ten: 'Nguyễn Minh An', role: 'Lớp trưởng', to: '1', nhom: 'canbo' }, { id: 'tt2', ten: 'Trần Hải Bình', role: 'Tổ trưởng', to: '2', nhom: 'canbo' }] };
     else if (a === 'login') res = (body.payload && body.payload.pin) ? Object.assign({ token: 'tok.' + ({ gv: 'gvcn', lt: 'lt', tt2: 'tt' }[p.id] || 'lt') }, { boot: (who2 => { const b = base(); b.me = ME[who2]; return b; })({ gv: 'gvcn', lt: 'lt', tt2: 'tt' }[p.id] || 'lt') }) : { ok: false, error: 'Sai mật khẩu' };
+    else if (a === 'loginMa') { res = String(p.ma || '').replace(/\s+/g, '').toLowerCase() === '11d3' ? (() => { const b = base(); b.me = ME.lt; return { ok: true, token: 'tok.lt', me: ME.lt, boot: b }; })() : { ok: false, error: 'Mã lớp chưa đúng.' }; }
     else if (a === 'loginKhach') { res = { ok: true, token: 'tok.ph', boot: base() }; res.boot.me = ME.ph; }
     else if (a === 'bootstrap') res = who ? base() : { ok: false, error: 'Phiên đăng nhập hết hạn' };
     else if (a === 'sync') { res = o.oldBackend ? { ok: false, error: 'Không nhận ra yêu cầu: sync' }

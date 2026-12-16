@@ -10,6 +10,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
   // 1. đăng nhập email + mã
   let p = await P({});
   await p.goto(U); await W(600);
+  if (await p.isVisible('#lgGv')) { await p.click('#lgGv'); await W(200); }   // v6.6: mặc định là ô mã lớp
   ok(await p.isVisible('#lgEm'), 'màn đăng nhập: ô email (không còn chọn tên / mật khẩu)');
   ok(!(await p.isVisible('#lgPin')) && !p.M.CALLS.some(c => c.a === 'roster'), 'không gọi danh sách thành viên, không ô mật khẩu');
   ok(await p.isVisible('a.lgph[href="phu-huynh.html"]'), 'có lối vào trang phụ huynh');
